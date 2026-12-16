@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
 import archiveData from './arena-data.json';
 
 type Language = 'en' | 'zh';
@@ -30,48 +30,150 @@ type ArchiveChannel = {
 
 const mainChannels = archiveData.channels as ArchiveChannel[];
 const nestedChannels = archiveData.nestedChannels as Record<string, ArchiveChannel>;
-const placeholderTones = ['tone-rose', 'tone-sage', 'tone-straw', 'tone-blue'] as const;
+const allChannels = new Map([...mainChannels, ...Object.values(nestedChannels)].map((channel) => [channel.slug, channel]));
+const name = {
+  en: 'Dongcun Xinfu Shanzhai Chaoshan Opera Troupe',
+  zh: '东村新妇山寨剧团',
+};
+
+const languageKey = 'dongcun-language';
+let currentLanguage: Language = 'en';
+
+function subscribeLanguage(notify: () => void) {
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === languageKey || event.key === null) notify();
+  };
+  window.addEventListener(languageKey, notify);
+  window.addEventListener('storage', onStorage);
+  return () => {
+    window.removeEventListener(languageKey, notify);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
+function readLanguage(): Language {
+  try {
+    const stored = window.localStorage.getItem(languageKey);
+    if (stored === 'zh' || stored === 'en') return stored;
+  } catch {
+    // Language switching still works when storage is unavailable.
+  }
+  return currentLanguage;
+}
+
+function toggleLanguage() {
+  currentLanguage = readLanguage() === 'en' ? 'zh' : 'en';
+  try {
+    window.localStorage.setItem(languageKey, currentLanguage);
+  } catch {
+    // Keep the selection in memory.
+  }
+  window.dispatchEvent(new Event(languageKey));
+}
+
+function subscribeLocation(notify: () => void) {
+  window.addEventListener('hashchange', notify);
+  window.addEventListener('popstate', notify);
+  return () => {
+    window.removeEventListener('hashchange', notify);
+    window.removeEventListener('popstate', notify);
+  };
+}
+
+function channelPath(hash: string): string[] {
+  const path = hash.slice(1).split('/');
+  if (!allChannels.has(path[0])) return [];
+
+  if (path.length === 1 && !mainChannels.some(({ slug }) => slug === path[0])) {
+    const parent = mainChannels.find((channel) => channel.blocks.some(({ channelSlug }) => channelSlug === path[0]));
+    return parent ? [parent.slug, path[0]] : path;
+  }
+  return path.every((slug, index) => index === 0 || (
+    allChannels.has(slug) && allChannels.get(path[index - 1])?.blocks.some(({ channelSlug }) => channelSlug === slug)
+  )) ? path : [];
+}
+
+function navigateChannel(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const href = event.currentTarget.hash;
+  const currentHash = window.location.hash;
+  if (href === currentHash) return;
+
+  const { history } = window;
+  let depth = 0;
+  if (channelPath(currentHash).length) {
+    depth = history.state?.archiveDepth ?? 0;
+    if (!depth) {
+      // A shared link has no catalogue entry behind it. Add one before nesting.
+      history.replaceState(history.state, '', '#archive');
+      history.pushState({ archiveDepth: 1 }, '', currentHash);
+      depth = 1;
+    }
+  } else if (currentHash && currentHash !== '#archive') {
+    // Keep section anchors in history, but return from the reader to the catalogue.
+    history.pushState(null, '', '#archive');
+  }
+  history.pushState({ archiveDepth: depth + 1 }, '', href);
+  window.dispatchEvent(new Event('hashchange'));
+}
+
+function returnFromChannel(hash: string, steps: number) {
+  const depth = window.history.state?.archiveDepth;
+  if (typeof depth === 'number' && depth >= steps) {
+    window.history.go(-steps);
+  } else {
+    window.history.replaceState(null, '', hash);
+    window.dispatchEvent(new Event('hashchange'));
+  }
+}
 
 const copy = {
   en: {
     archive: 'Live archive',
-    intro: 'An open-source, itinerant Shanzhai Chaoshan opera troupe rooted in Dongcun — copying, sewing, learning, drifting and making a stage wherever we land.',
-    enter: 'Enter the archive ↓',
+    intro: 'An itinerant Shanzhai Chaoshan opera troupe rooted in Dongcun.',
+    skip: 'Skip to main content',
+    navigation: 'Main navigation',
+    external: 'External links',
+    heroAlt: 'Puppets resting on a small Chaoshan opera stage',
+    aboutAlt: 'A temporary Dongcun Xinfu stage made from a bed',
     about: 'About the troupe',
     aboutBody: 'Dongcun Xinfu works through imperfect copying. We learn from living Chaoshan opera and iron-rod puppetry, build low-tech stages, recruit locally, and let every stop rewrite the troupe.',
     arenaDoor: 'Complete archive on Are.na',
     instagramDoor: 'Dongcun Xinfu on Instagram',
-    channel: 'Channel',
     blocks: 'blocks',
-    close: 'Close',
+    close: 'Back to archive',
     back: 'Back',
     empty: 'This channel is open and waiting for its first block.',
     readMore: 'Read complete text',
     readLess: 'Collapse text',
-    openSource: 'Open external source ↗',
-    openFile: 'Open file ↗',
-    nested: 'Open nested channel →',
+    openSource: 'Open external source',
+    openFile: 'Open file',
+    nested: 'Open nested channel',
     fieldNote: 'FIELD NOTE 001 · PUPPET STAGE, CHAOSHAN',
     workingTranslation: 'Chinese originals / English working translations',
   },
   zh: {
     archive: '活的档案',
-    intro: '一个扎根潮汕东村、开源且持续漂流的山寨潮剧团：临摹、缝纫、学习、上路，在每一次停靠的地方重新搭起戏台。',
-    enter: '进入档案 ↓',
+    intro: '一个扎根潮汕东村、持续漂流的山寨潮剧团。',
+    skip: '跳至主要内容',
+    navigation: '主导航',
+    external: '外部链接',
+    heroAlt: '摆放在潮剧小戏台上的木偶',
+    aboutAlt: '东村新妇用床搭建的临时戏台',
     about: '关于剧团',
     aboutBody: '东村新妇以“不完整的临摹”工作。我们向活着的潮剧与铁枝木偶戏学习，搭建低技术舞台，沿途公开招募，让每一站重新改写剧团。',
     arenaDoor: 'Are.na 整体档案',
     instagramDoor: '东村新妇 Instagram',
-    channel: '频道',
     blocks: '个区块',
-    close: '关闭',
+    close: '返回档案',
     back: '返回',
     empty: '这个频道已经打开，正在等待第一个区块。',
     readMore: '阅读全文',
     readLess: '收起正文',
-    openSource: '打开外部来源 ↗',
-    openFile: '打开文件 ↗',
-    nested: '打开嵌套频道 →',
+    openSource: '打开外部来源',
+    openFile: '打开文件',
+    nested: '打开嵌套频道',
     fieldNote: 'FIELD NOTE 001 · 潮汕木偶戏台',
     workingTranslation: '中文原文 / 英文工作译文',
   },
@@ -108,30 +210,43 @@ function youtubeEmbed(url: string) {
   }
 }
 
-function LanguageSwitch({ language, onChange, compact = false }: { language: Language; onChange: () => void; compact?: boolean }) {
+function Arrow({ direction = 'right' }: { direction?: 'right' | 'left' | 'out' }) {
   return (
-    <button className={`language-switch${compact ? ' compact' : ''}`} onClick={onChange} aria-label="Switch between English and Chinese">
-      <span className={language === 'en' ? 'active' : ''}>EN</span>
-      <b>/</b>
-      <span className={language === 'zh' ? 'active' : ''}>中</span>
+    <svg className={`arrow arrow-${direction}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <path d="M3 12h17m-7-7 7 7-7 7" />
+    </svg>
+  );
+}
+
+function LanguageSwitch({ language }: { language: Language }) {
+  const target = language === 'en' ? 'zh' : 'en';
+  return (
+    <button className="language-switch" type="button" onClick={toggleLanguage} aria-label={language === 'en' ? 'Switch to Chinese' : '切换到英文'}>
+      <span lang="en" className={target === 'zh' ? 'active' : ''}>EN</span>
+      <span aria-hidden="true">/</span>
+      <span lang="zh-CN" className={target === 'en' ? 'active' : ''}>中</span>
     </button>
   );
 }
 
 function TextBlock({ block, language }: { block: ArchiveBlock; language: Language }) {
   const value = text(block.text, language);
-  const [expanded, setExpanded] = useState(value.length < 900);
-  const paragraphs = value.split(/\n\s*\n/).filter(Boolean);
-  const visible = expanded ? paragraphs : paragraphs.slice(0, 3);
+  const [expanded, setExpanded] = useState(false);
+  const contentId = useId();
+  const isLong = value.length >= 900;
+  const paragraphEnd = value.lastIndexOf('\n', 600);
+  const wordEnd = language === 'en' ? value.lastIndexOf(' ', 600) : -1;
+  const trimAt = paragraphEnd > 400 ? paragraphEnd : wordEnd;
+  const preview = isLong && !expanded ? `${value.slice(0, trimAt > 220 ? trimAt : 600).trimEnd()}…` : value;
 
   return (
     <article className="archive-block text-block">
       {text(block.title, language) && <h3>{text(block.title, language)}</h3>}
-      <div className={!expanded ? 'text-content clipped' : 'text-content'}>
-        {visible.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+      <div className="text-content" id={contentId}>
+        {preview.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
       </div>
-      {value.length >= 900 && (
-        <button className="text-toggle" onClick={() => setExpanded((current) => !current)}>
+      {isLong && (
+        <button className="text-toggle" type="button" aria-expanded={expanded} aria-controls={contentId} onClick={() => setExpanded((current) => !current)}>
           {expanded ? copy[language].readLess : copy[language].readMore}
         </button>
       )}
@@ -151,16 +266,17 @@ function MediaCaption({ block, language }: { block: ArchiveBlock; language: Lang
   );
 }
 
-function BlockCard({ block, language, openNested }: { block: ArchiveBlock; language: Language; openNested: (slug: string) => void }) {
-  if (block.type === 'Text' && block.text) return <TextBlock key={`${block.id}-${language}`} block={block} language={language} />;
+function BlockCard({ block, language, path }: { block: ArchiveBlock; language: Language; path: string[] }) {
+  if (block.type === 'Text' && block.text) return <TextBlock block={block} language={language} />;
 
   if (block.type === 'Channel' && block.channelSlug) {
     return (
-      <button className="archive-block nested-block" onClick={() => openNested(block.channelSlug!)}>
-        <span>{String(block.count || 0).padStart(2, '0')} {copy[language].blocks}</span>
+      <a className="archive-block nested-block" href={`#${[...path, block.channelSlug].join('/')}`}
+        data-channel={block.channelSlug} onClick={navigateChannel}>
         <h3>{text(block.title, language)}</h3>
-        <b>{copy[language].nested}</b>
-      </button>
+        <span>{copy[language].nested}</span>
+        <Arrow />
+      </a>
     );
   }
 
@@ -173,173 +289,204 @@ function BlockCard({ block, language, openNested }: { block: ArchiveBlock; langu
   return (
     <article className={`archive-block media-block type-${block.type.toLowerCase()}`}>
       {embedUrl ? (
-        <div className="video-frame"><iframe src={embedUrl} title={text(block.title, language) || 'Video'} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /></div>
+        <div className="video-frame"><iframe src={embedUrl} title={text(block.title, language) || 'Video'} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /></div>
       ) : isVideo && block.attachment ? (
         <video controls preload="metadata" poster={block.image?.src}><source src={block.attachment.url} type={contentType} /></video>
       ) : isAudio && block.attachment ? (
         <div className="audio-card">{block.image && <img src={block.image.src} alt={text(block.title, language)} loading="lazy" />}<audio controls preload="metadata"><source src={block.attachment.url} type={contentType} /></audio></div>
       ) : isPdf && block.attachment ? (
-        <iframe className="pdf-frame" src={block.attachment.url} title={text(block.title, language) || 'PDF'} />
+        <iframe className="pdf-frame" src={block.attachment.url} title={text(block.title, language) || 'PDF'} loading="lazy" />
       ) : block.image ? (
-        <img className="block-image" src={block.image.src} alt={block.image.alt || text(block.title, language)} loading="lazy" />
+        <img className="block-image" src={block.image.src} alt={block.image.alt || text(block.title, language)} width={block.image.width} height={block.image.height} loading="lazy" />
       ) : null}
       <MediaCaption block={block} language={language} />
       <div className="block-actions">
-        {block.source?.url && !embedUrl && <a href={block.source.url} target="_blank" rel="noreferrer">{copy[language].openSource}</a>}
-        {block.attachment && !isVideo && !isAudio && !isPdf && <a href={block.attachment.url} target="_blank" rel="noreferrer">{copy[language].openFile}</a>}
+        {block.source?.url && <a href={block.source.url} target="_blank" rel="noreferrer">{copy[language].openSource}<Arrow direction="out" /></a>}
+        {block.attachment && !isVideo && !isAudio && <a href={block.attachment.url} target="_blank" rel="noreferrer">{copy[language].openFile}<Arrow direction="out" /></a>}
       </div>
     </article>
   );
 }
 
-function ChannelView({ channel, language, onLanguage, onClose, onBack, canGoBack, onOpenNested }: {
+function ChannelView({ channel, language, path, hash, onClose, onBack }: {
   channel: ArchiveChannel;
   language: Language;
-  onLanguage: () => void;
+  path: string[];
+  hash: string;
   onClose: () => void;
   onBack: () => void;
-  canGoBack: boolean;
-  onOpenNested: (slug: string) => void;
 }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const previous = useRef<{ hash: string; path: string[] }>(null);
+  const titleId = useId();
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element) return;
+    element.showModal();
+    return () => element.close();
+  }, []);
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element || previous.current?.hash === hash) return;
+    const last = previous.current?.path;
+    previous.current = { hash, path };
+    if (last && last.length === path.length + 1 && path.every((slug, index) => slug === last[index])) {
+      const trigger = [...element.querySelectorAll<HTMLAnchorElement>('[data-channel]')]
+        .find((link) => link.dataset.channel === last.at(-1));
+      if (trigger) {
+        trigger.focus({ preventScroll: true });
+        trigger.scrollIntoView({ block: 'center', behavior: 'instant' });
+        return;
+      }
+    }
+    element.scrollTop = 0;
+    heading.current?.focus({ preventScroll: true });
+  }, [hash, path]);
+
   const mainIndex = mainChannels.findIndex((item) => item.slug === channel.slug);
   return (
-    <div className="channel-overlay" role="dialog" aria-modal="true" aria-label={text(channel.title, language)}>
-      <header className="channel-bar">
-        <div>{canGoBack ? <button onClick={onBack}>← {copy[language].back}</button> : <span>{copy[language].channel} {String(mainIndex + 1).padStart(2, '0')}</span>}</div>
-        <LanguageSwitch language={language} onChange={onLanguage} compact />
-        <button onClick={onClose}>{copy[language].close} ×</button>
-      </header>
-      <main className="channel-page">
+    <dialog ref={dialog} className="channel-overlay" aria-labelledby={titleId} onCancel={(event) => { event.preventDefault(); onClose(); }}>
+      <div className="channel-chrome">
+        <header className="channel-bar shell">
+          <button type="button" className="channel-return" onClick={path.length > 1 ? onBack : onClose}>
+            <Arrow direction="left" />{path.length > 1 ? copy[language].back : copy[language].close}
+          </button>
+          <div className="channel-tools">
+            <LanguageSwitch language={language} />
+            {path.length > 1 && <button type="button" onClick={onClose}>{copy[language].close}</button>}
+          </div>
+        </header>
+      </div>
+      <section className="channel-page shell" aria-labelledby={titleId}>
         <div className="channel-heading">
-          <p>{String(channel.count).padStart(2, '0')} {copy[language].blocks}</p>
-          <h2>{text(channel.title, language)}</h2>
-          {text(channel.description, language) && <div className="channel-description">{text(channel.description, language)}</div>}
+          {mainIndex >= 0 && <span className="channel-ordinal" aria-hidden="true">{String(mainIndex + 1).padStart(2, '0')}</span>}
+          <div>
+            <h2 ref={heading} id={titleId} tabIndex={-1}>{text(channel.title, language)}</h2>
+            <p className="block-count">{formatBlocks(channel.count, language)}</p>
+          </div>
+          {text(channel.description, language) && <p className="channel-description">{text(channel.description, language)}</p>}
         </div>
         {channel.blocks.length ? (
           <div className="blocks-grid">
-            {channel.blocks.map((block) => <BlockCard key={`${channel.slug}-${block.id}`} block={block} language={language} openNested={onOpenNested} />)}
+            {channel.blocks.map((block) => <BlockCard key={`${channel.slug}-${block.id}`} block={block} language={language} path={path} />)}
           </div>
         ) : <p className="empty-channel">{copy[language].empty}</p>}
-      </main>
-    </div>
+      </section>
+    </dialog>
   );
 }
 
-export default function Home() {
-  const [language, setLanguage] = useState<Language>('en');
-  const [channelStack, setChannelStack] = useState<string[]>([]);
-  const selectedSlug = channelStack[channelStack.length - 1];
-  const allChannels = useMemo(() => ({ ...Object.fromEntries(mainChannels.map((channel) => [channel.slug, channel])), ...nestedChannels }), []);
-  const selectedChannel = selectedSlug ? allChannels[selectedSlug] : undefined;
+function formatBlocks(count: number, language: Language) {
+  if (language === 'en' && count === 1) return '1 block';
+  return `${count} ${copy[language].blocks}`;
+}
 
-  const toggleLanguage = () => setLanguage((current) => current === 'en' ? 'zh' : 'en');
-  const openChannel = (slug: string, nested = false) => {
-    setChannelStack((current) => nested ? [...current, slug] : [slug]);
-    window.history.replaceState(null, '', `#${slug}`);
-  };
-  const closeChannel = () => {
-    setChannelStack([]);
-    window.history.replaceState(null, '', '#archive');
-  };
-  const backChannel = () => setChannelStack((current) => current.slice(0, -1));
+export default function Home() {
+  const language = useSyncExternalStore(subscribeLanguage, readLanguage, () => 'en' as const);
+  const hash = useSyncExternalStore(subscribeLocation, () => window.location.hash, () => '');
+  const path = useMemo(() => channelPath(hash), [hash]);
+  const selectedChannel = allChannels.get(path.at(-1) ?? '');
+  const previousRoot = useRef('');
+  const otherLanguage = language === 'zh' ? 'en' : 'zh';
 
   useEffect(() => {
-    window.localStorage.setItem('dongcun-language', language);
     document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
   }, [language]);
 
   useEffect(() => {
-    document.body.style.overflow = selectedChannel ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [selectedChannel]);
+    if (path[0]) {
+      previousRoot.current = path[0];
+    } else if (previousRoot.current) {
+      // Let browser and router scroll restoration finish before returning focus.
+      const frame = window.requestAnimationFrame(() => {
+        const row = document.getElementById(`entry-${previousRoot.current}`);
+        previousRoot.current = '';
+        if (!row) return;
+        row.focus({ preventScroll: true });
+        const { top, bottom } = row.getBoundingClientRect();
+        if (top < 0 || bottom >= window.innerHeight) {
+          row.scrollIntoView({ block: 'center', behavior: 'instant' });
+        }
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+  }, [hash, path]);
 
-  useEffect(() => {
-    const close = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && selectedChannel) closeChannel();
-    };
-    window.addEventListener('keydown', close);
-    return () => window.removeEventListener('keydown', close);
-  }, [selectedChannel]);
+  const closeChannel = () => {
+    returnFromChannel('#archive', window.history.state?.archiveDepth || 1);
+  };
 
   return (
     <>
-      <div className="stage-intro" aria-hidden="true">
-        <div className="stage-intro-panel stage-intro-left"><img src="/arena/371.jpg" alt="" /></div>
-        <div className="stage-intro-panel stage-intro-right"><img src="/arena/371.jpg" alt="" /></div>
-        <div className="stage-intro-title"><span>入场 / ENTER</span><strong>DONGCUN XINFU</strong></div>
-      </div>
-
-      <header className="topbar">
-        <a className="wordmark" href="#top">DONGCUN XINFU SHANZHAI CHAOSHAN OPERA TROUPE</a>
-        <nav><a href="#archive">{copy[language].archive}</a><a href="#about">{copy[language].about}</a></nav>
-        <LanguageSwitch language={language} onChange={toggleLanguage} />
+      <a className="skip-link" href="#top">{copy[language].skip}</a>
+      <header className="topbar shell">
+        <a className="wordmark" href="#top">
+          <span lang="zh-CN">{name.zh}</span><span className="wordmark-en" lang="en">{name.en}</span>
+        </a>
+        <nav aria-label={copy[language].navigation}>
+          <a className="archive-nav" href="#archive">{copy[language].archive}</a>
+          <a href="#about">{copy[language].about}</a>
+        </nav>
+        <LanguageSwitch language={language} />
       </header>
 
-      <main id="top">
-        <section className="hero">
+      <main className="shell" id="top" tabIndex={-1}>
+        <section className="hero" aria-labelledby="troupe-name">
           <div className="hero-copy">
-            <p className="eyebrow">OPEN-SOURCE / ITINERANT / SHANZHAI</p>
-            <h1><span>DONGCUN XINFU</span><span>SHANZHAI</span><span>CHAOSHAN OPERA</span><span>TROUPE</span></h1>
+            <h1 id="troupe-name" className="troupe-name">
+              <span className="name-zh" lang="zh-CN">{name.zh}</span>
+              <span className="name-en" lang="en">{name.en}</span>
+            </h1>
             <p className="intro">{copy[language].intro}</p>
-            <a className="enter-link" href="#archive">{copy[language].enter}</a>
           </div>
           <figure className="hero-image-wrap">
-            <img className="hero-image" src="/arena/371.jpg" alt="Puppets resting on a small Chaoshan opera stage" />
-            <figcaption><span>{copy[language].fieldNote}</span><span>371.JPG</span></figcaption>
+            <img className="hero-image" src="/arena/371.jpg" alt={copy[language].heroAlt} width={1440} height={960} fetchPriority="high" />
+            <span className="curtain curtain-left" aria-hidden="true" />
+            <span className="curtain curtain-right" aria-hidden="true" />
+            <figcaption className="sr-only">{copy[language].fieldNote}</figcaption>
           </figure>
         </section>
 
-        <div className="ticker" aria-hidden="true"><div>{Array.from({ length: 6 }).map((_, index) => <span key={index}>COPY <i>✦</i> SEW <i>✦</i> DRIFT <i>✦</i> PERFORM <i>✦</i> 山寨 <i>✦</i> 潮剧 <i>✦</i></span>)}</div></div>
-
-        <section className="archive-section" id="archive">
-          <div className="section-heading">
-            <div><p className="section-kicker">ARE.NA STRUCTURE / LOCAL ARCHIVE</p><h2>{copy[language].archive}</h2></div>
-            <p>{syncedLabel(language)}<br />{copy[language].workingTranslation}</p>
-          </div>
-          <div className="channel-list">
+        <section className="archive-section" id="archive" aria-labelledby="archive-title">
+          <h2 className="ruled-title" id="archive-title">{copy[language].archive}</h2>
+          <ol className="channel-list" role="list">
             {mainChannels.map((channel, index) => (
-              <button className="channel-card" key={channel.slug} onClick={() => openChannel(channel.slug)}>
-                <div className={`channel-cover ${channel.cover ? '' : placeholderTones[index % placeholderTones.length]}`}>
-                  {channel.cover && <img src={channel.cover.src} alt="" loading="lazy" />}
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                </div>
-                <div className="channel-meta">
-                  <h3>{text(channel.title, language)}</h3>
-                  <p>{String(channel.count).padStart(2, '0')} {copy[language].blocks} <b>↗</b></p>
-                </div>
-              </button>
+              <li key={channel.slug}>
+                <a className="channel-card" href={`#${channel.slug}`} id={`entry-${channel.slug}`} onClick={navigateChannel}>
+                  <span className="channel-ordinal" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="channel-title">{text(channel.title, language)}</span>
+                  <Arrow />
+                </a>
+              </li>
             ))}
+          </ol>
+          <p className="archive-meta">{syncedLabel(language)}<span>{copy[language].workingTranslation}</span></p>
+        </section>
+
+        <section className="about" id="about" aria-labelledby="about-title">
+          <div className="about-copy">
+            <h2 id="about-title">{copy[language].about}</h2>
+            <p>{copy[language].aboutBody}</p>
           </div>
+          <img src="/arena/bed-stage.jpg" alt={copy[language].aboutAlt} width={1200} height={800} loading="lazy" />
         </section>
 
-        <section className="about" id="about">
-          <div className="about-cloth"><img src="/arena/bed-stage.jpg" alt="A temporary Dongcun Xinfu stage made from a bed" loading="lazy" /></div>
-          <div className="about-copy"><p className="section-kicker">SHANZHAI IS A METHOD</p><h2>{copy[language].about}</h2><p>{copy[language].aboutBody}</p></div>
-        </section>
-
-        <section className="external-gates" aria-label="External links">
-          <a href="https://www.are.na/m4a6blpm_hc" target="_blank" rel="noreferrer">
-            <span>01</span><strong>{copy[language].arenaDoor}</strong><b>↗</b>
-          </a>
-          <a href="https://instagram.com/dongcunxinfu?psln=MXg0enRqNm81eWN4aw%3D%3D" target="_blank" rel="noreferrer">
-            <span>02</span><strong>{copy[language].instagramDoor}</strong><b>↗</b>
-          </a>
-        </section>
+        <nav className="external-gates" aria-label={copy[language].external}>
+          <a href="https://www.are.na/m4a6blpm_hc" target="_blank" rel="noreferrer">{copy[language].arenaDoor}<Arrow direction="out" /></a>
+          <a href="https://instagram.com/dongcunxinfu?psln=MXg0enRqNm81eWN4aw%3D%3D" target="_blank" rel="noreferrer">{copy[language].instagramDoor}<Arrow direction="out" /></a>
+        </nav>
       </main>
 
-      <footer><strong>DONGCUN XINFU</strong><p>DONGCUN XINFU SHANZHAI CHAOSHAN OPERA TROUPE</p><span>{syncedLabel(language)}</span></footer>
+      <footer className="site-footer shell">
+        <strong>{name[language]}</strong>
+        <span lang={otherLanguage === 'zh' ? 'zh-CN' : 'en'}>{name[otherLanguage]}</span>
+      </footer>
 
-      {selectedChannel && (
-        <ChannelView
-          channel={selectedChannel}
-          language={language}
-          onLanguage={toggleLanguage}
-          onClose={closeChannel}
-          onBack={backChannel}
-          canGoBack={channelStack.length > 1}
-          onOpenNested={(slug) => openChannel(slug, true)}
-        />
-      )}
+      {selectedChannel && <ChannelView channel={selectedChannel} language={language} path={path} hash={hash} onClose={closeChannel}
+        onBack={() => returnFromChannel(`#${path.slice(0, -1).join('/')}`, 1)} />}
     </>
   );
 }

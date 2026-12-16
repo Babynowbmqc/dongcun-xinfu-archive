@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-25T15:06:24.396Z",
+  "title": "Design System: Dongcun Xinfu Shanzhai Chaoshan Opera Troupe",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0031 78.3)",
+          "oklch(25% 0.0058 78.3)",
+          "oklch(36% 0.0080 78.3)",
+          "oklch(47% 0.0090 78.3)",
+          "oklch(59% 0.0090 78.3)",
+          "oklch(71% 0.0077 78.3)",
+          "oklch(83% 0.0054 78.3)",
+          "oklch(95% 0.0025 78.3)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Brown Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0076 47.7)",
+          "oklch(25% 0.0143 47.7)",
+          "oklch(36% 0.0196 47.7)",
+          "oklch(47% 0.0223 47.7)",
+          "oklch(59% 0.0223 47.7)",
+          "oklch(71% 0.0190 47.7)",
+          "oklch(83% 0.0134 47.7)",
+          "oklch(95% 0.0062 47.7)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Weathered Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0128 47.9)",
+          "oklch(25% 0.0241 47.9)",
+          "oklch(36% 0.0332 47.9)",
+          "oklch(47% 0.0377 47.9)",
+          "oklch(59% 0.0377 47.9)",
+          "oklch(71% 0.0320 47.9)",
+          "oklch(83% 0.0226 47.9)",
+          "oklch(95% 0.0106 47.9)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Burnt Umber",
+        "tonalRamp": [
+          "oklch(15% 0.0323 40.2)",
+          "oklch(25% 0.0607 40.2)",
+          "oklch(36% 0.0835 40.2)",
+          "oklch(47% 0.0949 40.2)",
+          "oklch(59% 0.0949 40.2)",
+          "oklch(71% 0.0806 40.2)",
+          "oklch(83% 0.0569 40.2)",
+          "oklch(95% 0.0266 40.2)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Faded Ochre",
+        "tonalRamp": [
+          "oklch(15% 0.0154 48.0)",
+          "oklch(25% 0.0290 48.0)",
+          "oklch(36% 0.0398 48.0)",
+          "oklch(47% 0.0453 48.0)",
+          "oklch(59% 0.0453 48.0)",
+          "oklch(71% 0.0385 48.0)",
+          "oklch(83% 0.0272 48.0)",
+          "oklch(95% 0.0127 48.0)"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Folded Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0059 67.6)",
+          "oklch(25% 0.0111 67.6)",
+          "oklch(36% 0.0152 67.6)",
+          "oklch(47% 0.0173 67.6)",
+          "oklch(59% 0.0173 67.6)",
+          "oklch(71% 0.0147 67.6)",
+          "oklch(83% 0.0104 67.6)",
+          "oklch(95% 0.0048 67.6)"
+        ]
+      },
+      "selection": {
+        "role": "neutral",
+        "displayName": "Rose Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0128 52.6)",
+          "oklch(25% 0.0241 52.6)",
+          "oklch(36% 0.0331 52.6)",
+          "oklch(47% 0.0376 52.6)",
+          "oklch(59% 0.0376 52.6)",
+          "oklch(71% 0.0320 52.6)",
+          "oklch(83% 0.0226 52.6)",
+          "oklch(95% 0.0105 52.6)"
+        ]
+      },
+      "stage-backing": {
+        "role": "neutral",
+        "displayName": "Stage Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0098 60.8)",
+          "oklch(25% 0.0184 60.8)",
+          "oklch(36% 0.0253 60.8)",
+          "oklch(47% 0.0287 60.8)",
+          "oklch(59% 0.0287 60.8)",
+          "oklch(71% 0.0244 60.8)",
+          "oklch(83% 0.0172 60.8)",
+          "oklch(95% 0.0080 60.8)"
+        ]
+      },
+      "curtain-backing": {
+        "role": "neutral",
+        "displayName": "Textile Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0084 69.0)",
+          "oklch(25% 0.0159 69.0)",
+          "oklch(36% 0.0218 69.0)",
+          "oklch(47% 0.0248 69.0)",
+          "oklch(59% 0.0248 69.0)",
+          "oklch(71% 0.0211 69.0)",
+          "oklch(83% 0.0149 69.0)",
+          "oklch(95% 0.0069 69.0)"
+        ]
+      },
+      "video-backing": {
+        "role": "neutral",
+        "displayName": "Screen Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0062 55.3)",
+          "oklch(25% 0.0117 55.3)",
+          "oklch(36% 0.0160 55.3)",
+          "oklch(47% 0.0182 55.3)",
+          "oklch(59% 0.0182 55.3)",
+          "oklch(71% 0.0155 55.3)",
+          "oklch(83% 0.0109 55.3)",
+          "oklch(95% 0.0051 55.3)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display-zh": {
+        "displayName": "Chinese Masthead",
+        "purpose": "Always-visible Chinese troupe name."
+      },
+      "display-en": {
+        "displayName": "English Masthead",
+        "purpose": "Always-visible English troupe name beneath the Chinese line."
+      },
+      "section-heading": {
+        "displayName": "Ruled Section Heading",
+        "purpose": "Live archive heading."
+      },
+      "channel-heading": {
+        "displayName": "Channel Heading",
+        "purpose": "Title inside the full-screen reader."
+      },
+      "catalogue-title": {
+        "displayName": "Catalogue Title",
+        "purpose": "Bold channel label in the numbered archive list."
+      },
+      "introduction": {
+        "displayName": "Introduction",
+        "purpose": "Short description immediately beneath the masthead."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base serif and reader controls."
+      },
+      "reading": {
+        "displayName": "Reading Text",
+        "purpose": "Long-form archive text in the channel reader."
+      },
+      "navigation": {
+        "displayName": "Navigation",
+        "purpose": "Compact wordmark and links in the exhibition header."
+      },
+      "archive-note": {
+        "displayName": "Archive Note",
+        "purpose": "Snapshot date and note on working translations."
+      }
+    },
+    "motion": [
+      {
+        "name": "curtain-duration",
+        "value": ".65s",
+        "purpose": "Single decorative stage reveal."
+      },
+      {
+        "name": "curtain-easing",
+        "value": "cubic-bezier(.23, 1, .32, 1)",
+        "purpose": "Ease both textile panels off the hero frame."
+      },
+      {
+        "name": "curtain-travel-and-fade",
+        "value": "translateX(0) → translateX(±100%); opacity .85 → 0",
+        "purpose": "Slide the two halves in opposite directions; hide them at the end."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Hide the panels entirely; show the original photograph immediately."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-wordmark",
+        "value": "1024px"
+      },
+      {
+        "name": "stacked-layout",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Exhibition Navigation",
+      "kind": "nav",
+      "refersTo": "exhibition-nav",
+      "description": "Ruled exhibition header with an underlined archive link and a second navigation row on phones.",
+      "html": "<header class=\"ds-topbar\"><a class=\"ds-wordmark\" href=\"#top\"><strong lang=\"zh-CN\">东村新妇山寨剧团</strong><span class=\"ds-wordmark-en\" lang=\"en\">Dongcun Xinfu Shanzhai Chaoshan Opera Troupe</span></a><nav class=\"ds-nav\" aria-label=\"Main navigation\"><a class=\"ds-archive\" href=\"#archive\">Live archive</a><a href=\"#about\">About the troupe</a></nav><button class=\"ds-language\" type=\"button\" aria-label=\"Switch to Chinese\"><strong lang=\"en\">EN</strong><span aria-hidden=\"true\">/</span><span lang=\"zh-CN\">中</span></button></header>",
+      "css": ".ds-topbar { display: flex; align-items: center; gap: clamp(12px, 2.1vw, 32px); min-height: clamp(52px, 4vw, 60px); border-bottom: 1px solid var(--rule, #af8f7f); color: var(--ink, #261a14); font: clamp(14px, 1.3vw, 19px)/1.5 var(--serif, Georgia, 'Noto Serif SC', 'Songti SC', SimSun, serif); } .ds-topbar a { color: inherit; text-decoration: none; text-underline-offset: .22em; } .ds-wordmark { display: flex; flex: 1; align-items: center; align-self: stretch; gap: .85em; } .ds-wordmark strong { white-space: nowrap; } .ds-wordmark-en { border-inline-start: 1px solid var(--rule, #af8f7f); padding-inline-start: .85em; } .ds-nav { display: flex; gap: clamp(14px, 2.5vw, 36px); align-items: center; } .ds-nav a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; } .ds-topbar a:hover, .ds-topbar .ds-archive { text-decoration: underline; } .ds-topbar .ds-archive { text-decoration-color: var(--accent, #793a23); font-weight: 700; } .ds-language { display: inline-flex; gap: .3em; align-items: center; justify-content: center; flex: none; min-height: 44px; min-width: 62px; border: 0; padding: 0 2px; background: transparent; color: var(--ink, #261a14); font: inherit; white-space: nowrap; cursor: pointer; } .ds-language:hover { color: var(--accent, #793a23); } .ds-language:focus-visible { outline: 2px solid var(--accent, #793a23); outline-offset: 3px; } .ds-topbar .ds-language { position: relative; padding-inline-start: 12px; } .ds-topbar .ds-language::before { content: ''; position: absolute; inset: 32% auto 32% 0; border-inline-start: 1px solid var(--rule, #af8f7f); } .ds-topbar a:focus-visible { outline: 2px solid var(--accent, #793a23); outline-offset: 3px; } @media (max-width: 1024px) { .ds-wordmark-en { display: none; } } @media (max-width: 560px) { .ds-topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0; padding-top: 3px; } .ds-nav { grid-row: 2; grid-column: 1 / -1; gap: 1.25em; border-top: 1px solid var(--rule, #af8f7f); } .ds-topbar .ds-language { grid-column: 2; grid-row: 1; } }"
+    },
+    {
+      "name": "Language Switch",
+      "kind": "button",
+      "refersTo": "language-switch",
+      "description": "Shared bilingual text toggle; the current language is bold.",
+      "html": "<button class=\"ds-language\" type=\"button\" aria-label=\"Switch to Chinese\"><strong lang=\"en\">EN</strong><span aria-hidden=\"true\">/</span><span lang=\"zh-CN\">中</span></button>",
+      "css": ".ds-language { font: 1rem/1.5 var(--serif, Georgia, 'Noto Serif SC', 'Songti SC', SimSun, serif); } .ds-language { display: inline-flex; gap: .3em; align-items: center; justify-content: center; flex: none; min-height: 44px; min-width: 62px; border: 0; padding: 0 2px; background: transparent; color: var(--ink, #261a14); white-space: nowrap; cursor: pointer; } .ds-language:hover { color: var(--accent, #793a23); } .ds-language:focus-visible { outline: 2px solid var(--accent, #793a23); outline-offset: 3px; }"
+    },
+    {
+      "name": "Stage Reveal",
+      "kind": "custom",
+      "refersTo": "stage-reveal",
+      "description": "Original troupe stage photograph with two decorative textile panels that part within the frame.",
+      "html": "<figure class=\"ds-stage\"><img class=\"ds-stage-image\" src=\"/arena/371.jpg\" alt=\"Puppets resting on a small Chaoshan opera stage\" width=\"1440\" height=\"960\"><span class=\"ds-curtain ds-curtain-left\" aria-hidden=\"true\"></span><span class=\"ds-curtain ds-curtain-right\" aria-hidden=\"true\"></span></figure>",
+      "css": ".ds-stage { position: relative; overflow: hidden; margin: 0; background: #25180d; } .ds-stage-image { display: block; width: 100%; height: clamp(216px, calc(58svh - 55px), 550px); object-fit: cover; object-position: center 70%; } .ds-curtain { position: absolute; inset-block: 0; width: 50%; pointer-events: none; background: #2a2015 url('/textures/01.png') center / cover; animation: ds-part-curtain .65s cubic-bezier(.23, 1, .32, 1) both; } .ds-curtain-left { left: 0; --exit: -100%; } .ds-curtain-right { right: 0; --exit: 100%; } @keyframes ds-part-curtain { 0% { opacity: .85; transform: translateX(0); } 100% { opacity: 0; transform: translateX(var(--exit)); visibility: hidden; } } @media (max-width: 560px) { .ds-stage-image { height: auto; aspect-ratio: 1.19; object-position: center 78%; } } @media (prefers-reduced-motion: reduce) { .ds-curtain { display: none; } }"
+    },
+    {
+      "name": "Catalogue Row",
+      "kind": "custom",
+      "refersTo": "catalogue-row",
+      "description": "Numbered full-width channel link with a tabular ordinal, wrap-safe title and arrow.",
+      "html": "<a class=\"ds-row\" href=\"#archive\"><span class=\"ds-ordinal\" aria-hidden=\"true\">01</span><strong class=\"ds-title\">Recess · Dongcun</strong><svg class=\"ds-arrow ds-arrow-right\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M3 12h17m-7-7 7 7-7 7\"/></svg></a>",
+      "css": ".ds-row { display: grid; grid-template-columns: 2.1ch minmax(0, 1fr) auto; gap: 1em; align-items: center; min-height: 52px; padding: .34em .45em; border-block: 1px solid var(--rule, #af8f7f); color: var(--ink, #261a14); text-decoration: none; font: clamp(21px, 2.45vw, 37px)/1.16 var(--serif, Georgia, 'Noto Serif SC', 'Songti SC', SimSun, serif); box-sizing: border-box; } .ds-ordinal { color: var(--accent, #793a23); font-variant-numeric: tabular-nums; } .ds-title { overflow-wrap: anywhere; } .ds-row .ds-arrow { width: 1em; height: 1em; color: var(--accent, #793a23); } .ds-row:hover, .ds-row:focus-visible { background: var(--hover, #f0e6dc); } .ds-row:focus-visible { outline: 2px solid var(--accent, #793a23); outline-offset: -2px; } @media (max-width: 560px) { .ds-row { column-gap: .7em; } }"
+    },
+    {
+      "name": "External Archive Gate",
+      "kind": "nav",
+      "refersTo": "exhibition-gate",
+      "description": "Ruled text links to Are.na and Instagram with diagonal outgoing arrows.",
+      "html": "<nav class=\"ds-gates\" aria-label=\"External links\"><a href=\"https://www.are.na/m4a6blpm_hc\" target=\"_blank\" rel=\"noreferrer\">Complete archive on Are.na<svg class=\"ds-arrow ds-arrow-out\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M3 12h17m-7-7 7 7-7 7\"/></svg></a><a href=\"https://instagram.com/dongcunxinfu?psln=MXg0enRqNm81eWN4aw%3D%3D\" target=\"_blank\" rel=\"noreferrer\">Dongcun Xinfu on Instagram<svg class=\"ds-arrow ds-arrow-out\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M3 12h17m-7-7 7 7-7 7\"/></svg></a></nav>",
+      "css": ".ds-gates { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--rule, #af8f7f); } .ds-gates a { display: flex; gap: .7em; justify-content: space-between; align-items: center; min-height: 60px; padding: .65em; color: var(--ink, #261a14); font: clamp(17px, 1.85vw, 27px)/1.5 var(--serif, Georgia, 'Noto Serif SC', 'Songti SC', SimSun, serif); text-decoration: none; box-sizing: border-box; } .ds-gates a + a { border-inline-start: 1px solid var(--rule, #af8f7f); } .ds-gates a:hover { background: var(--hover, #f0e6dc); } .ds-gates .ds-arrow-out { flex: none; width: 1em; height: 1em; color: var(--accent, #793a23); transform: rotate(-45deg); } .ds-gates a:focus-visible { outline: 2px solid var(--accent, #793a23); outline-offset: 3px; } @media (max-width: 560px) { .ds-gates { grid-template-columns: minmax(0, 1fr); } .ds-gates a + a { border-inline-start: 0; border-top: 1px solid var(--rule, #af8f7f); } }"
+    },
+    {
+      "name": "Channel Reader Bar",
+      "kind": "nav",
+      "refersTo": "reader-bar",
+      "description": "Sticky paper chrome for the full-screen reader, shown in its top-level channel state.",
+      "html": "<header class=\"ds-reader-bar\"><button class=\"ds-return\" type=\"button\"><svg class=\"ds-arrow ds-arrow-left\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M3 12h17m-7-7 7 7-7 7\"/></svg>Back to archive</button><button class=\"ds-language\" type=\"button\" aria-label=\"Switch to Chinese\"><strong lang=\"en\">EN</strong><span aria-hidden=\"true\">/</span><span lang=\"zh-CN\">中</span></button></header>",
+      "css": ".ds-reader-bar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 56px; background: var(--paper, #faf6f0); color: var(--ink, #261a14); border-bottom: 1px solid var(--rule, #af8f7f); font: 1rem/1.5 var(--serif, Georgia, 'Noto Serif SC', 'Songti SC', SimSun, serif); } .ds-return { display: flex; align-items: center; gap: .5em; min-height: 44px; padding: 6px 8px 6px 0; border: 0; color: inherit; background: transparent; font: inherit; text-align: start; cursor: pointer; } .ds-reader-bar button:hover { text-decoration: underline; } .ds-return .ds-arrow-left { flex: none; width: 1.35em; height: 1.35em; transform: rotate(180deg); } .ds-return:focus-visible { outline: 2px solid var(--accent, #793a23); outline-offset: 3px; } .ds-language { display: inline-flex; gap: .3em; align-items: center; justify-content: center; flex: none; min-height: 44px; min-width: 62px; border: 0; padding: 0 2px; background: transparent; color: var(--ink, #261a14); font: inherit; white-space: nowrap; cursor: pointer; } .ds-language:hover { color: var(--accent, #793a23); } .ds-language:focus-visible { outline: 2px solid var(--accent, #793a23); outline-offset: 3px; }"
+    },
+    {
+      "name": "Nested Channel Row",
+      "kind": "custom",
+      "refersTo": "nested-channel-row",
+      "description": "Full-width ruled doorway from one channel to its child.",
+      "html": "<a href=\"#archive\" class=\"ds-nested\"><h3>Recess · Dongcun</h3><span>Open nested channel</span><svg class=\"ds-arrow ds-arrow-right\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M3 12h17m-7-7 7 7-7 7\"/></svg></a>",
+      "css": ".ds-nested { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2em 1em; align-items: center; padding: .85em .65em; border-block: 1px solid var(--rule, #af8f7f); color: var(--ink, #261a14); text-decoration: none; font: 1rem/1.5 var(--serif, Georgia, 'Noto Serif SC', 'Songti SC', SimSun, serif); overflow-wrap: anywhere; } .ds-nested h3 { margin: 0; font-size: clamp(21px, 2.35vw, 32px); line-height: 1.18; } .ds-nested span { color: var(--muted, #674f43); } .ds-nested .ds-arrow { grid-column: 2; grid-row: 1 / span 2; width: 1.35em; height: 1.35em; color: var(--accent, #793a23); } .ds-nested:hover { background: var(--hover, #f0e6dc); } .ds-nested:focus-visible { outline: 2px solid var(--accent, #793a23); outline-offset: 3px; }"
+    },
+    {
+      "name": "Archive Text Toggle",
+      "kind": "button",
+      "refersTo": "text-toggle",
+      "description": "Underlined text control for reading or collapsing a long archive block.",
+      "html": "<button class=\"ds-text-toggle\" type=\"button\" aria-expanded=\"false\">Read complete text</button>",
+      "css": ".ds-text-toggle { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; border: 0; background: transparent; padding-inline: 0; margin-top: 8px; color: var(--accent, #793a23); text-decoration: underline; font: 1rem/1.5 var(--serif, Georgia, 'Noto Serif SC', 'Songti SC', SimSun, serif); cursor: pointer; } .ds-text-toggle:hover { color: var(--ink, #261a14); } .ds-text-toggle:focus-visible { outline: 2px solid var(--accent, #793a23); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Exhibition Wall",
+    "overview": "Set the troupe’s words and work against a quiet, warm paper ground. Ink-brown serif type names the troupe in both languages. Fine rules and numbered rows give the archive the order of an exhibition catalogue.\n\nThe archive materials supply the visual texture. The interface stays flat and keeps its ornament outside the photographs, so a stage image reads as documentation and a channel entry reads as a place to go.",
+    "keyCharacteristics": [
+      "Bilingual serif hierarchy on warm paper.",
+      "Fine rules and numbered catalogue rows.",
+      "Original troupe photographs and textiles."
+    ],
+    "dos": [
+      "Do use the same warm ground, serif hierarchy and fine rules in the exhibition and channel reader.",
+      "Do keep the archive in source order and use ordinary text links for navigation.",
+      "Do keep stage motion clipped to the photograph and remove it for reduced motion."
+    ],
+    "donts": [
+      "Don't substitute generated or stock imagery for the troupe’s original materials.",
+      "Don't add decorative treatments to the photographs or floating card chrome to the catalogue."
+    ]
+  }
+}

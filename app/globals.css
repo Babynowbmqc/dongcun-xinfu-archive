@@ -223,6 +223,49 @@ html:has(.channel-overlay[open]) { overflow: hidden; }
 .nested-block .arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--accent); }
 .nested-block:hover { background: var(--hover); }
 
+/* The bundled Chinese display face contains only the eight characters of
+   the troupe name. Keep it out of mixed lines in the catalogue and reader. */
+html:lang(zh) {
+  --serif: Georgia, 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', SimSun, serif;
+  --zh-display: clamp(1.625rem, 1.375rem + 1vw, 2.25rem);
+  --zh-section: clamp(1.25rem, min(5.7vw, 1.25rem + .55vw), 1.75rem);
+  --zh-entry: clamp(1.1875rem, 1.125rem + .27vw, 1.375rem);
+  --zh-reading: clamp(1.0625rem, 1.025rem + .16vw, 1.1875rem);
+  --zh-label: clamp(1rem, .95rem + .2vw, 1.0625rem);
+}
+
+html:lang(zh) :is(.topbar, .archive-meta, .site-footer, .channel-bar, .block-count,
+                  .media-caption p, .nested-block > span, .text-toggle, .block-actions) {
+  font-size: var(--zh-label);
+}
+html:lang(zh) .wordmark > :first-child { font-family: var(--heading-zh); }
+html:lang(zh) .troupe-name { gap: .25rem; }
+html:lang(zh) .name-zh { font-size: var(--zh-display); line-height: 1.25; }
+html:lang(zh) .name-en {
+  font-size: var(--zh-entry);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+html:lang(zh) :is(.ruled-title, .about-copy h2, .channel-heading) {
+  font-size: var(--zh-section);
+  line-height: 1.35;
+}
+html:lang(zh) .channel-heading h2 { line-height: inherit; }
+html:lang(zh) :is(.channel-heading h2, .channel-title, .archive-block h3) {
+  text-wrap: balance;
+}
+html:lang(zh) :is(.channel-card, .text-block h3, .nested-block h3, .media-caption h3) {
+  font-size: var(--zh-entry);
+  line-height: 1.45;
+}
+html:lang(zh) :is(.intro, .about-copy p, .external-gates a, .channel-description,
+                  .empty-channel, .text-content) {
+  font-size: var(--zh-reading);
+  line-height: 1.75;
+}
+html:lang(zh) .intro { margin-top: .45rem; text-wrap: balance; }
+html:lang(zh) .media-caption p { line-height: 1.65; }
+
 @media (max-width: 1024px) {
   .wordmark-en { display: none; }
 }

@@ -38,3 +38,9 @@ next-env.d.ts
 /work/
 __pycache__/
 *.py[cod]
+
+# Local design proofs and review sessions
+/.impeccable/build/
+/.impeccable/mocks/
+/.impeccable/questions/
+/.impeccable/review/

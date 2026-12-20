@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
+import Stage from './Stage';
 import archiveData from './arena-data.json';
 
 type Language = 'en' | 'zh';
@@ -422,12 +423,14 @@ export default function Home() {
   return (
     <>
       <a className="skip-link" href="#top">{copy[language].skip}</a>
+      <div className="selvage" aria-hidden="true" />
       <header className="topbar shell">
-        <a className="wordmark" href="#top">
-          <span lang="zh-CN">{name.zh}</span><span className="wordmark-en" lang="en">{name.en}</span>
-        </a>
+        <h1 id="troupe-name" className="troupe-name">
+          <span className="name-zh" lang="zh-CN">{name.zh}</span>
+          <span className="name-en" lang="en">Dongcun Xinfu Shanzhai{' '}<br />Chaoshan Opera Troupe</span>
+        </h1>
         <nav aria-label={copy[language].navigation}>
-          <a className="archive-nav" href="#archive">{copy[language].archive}</a>
+          <a href="#archive">{copy[language].archive}</a>
           <a href="#about">{copy[language].about}</a>
         </nav>
         <LanguageSwitch language={language} />
@@ -435,29 +438,20 @@ export default function Home() {
 
       <main className="shell" id="top" tabIndex={-1}>
         <section className="hero" aria-labelledby="troupe-name">
-          <div className="hero-copy">
-            <h1 id="troupe-name" className="troupe-name">
-              <span className="name-zh" lang="zh-CN">{name.zh}</span>
-              <span className="name-en" lang="en">{name.en}</span>
-            </h1>
-            <p className="intro">{copy[language].intro}</p>
-          </div>
-          <figure className="hero-image-wrap">
+          <Stage language={language} src="/textures/01.png" caption={copy[language].intro} description={copy[language].fieldNote}>
             <img className="hero-image" src="/arena/371.jpg" alt={copy[language].heroAlt} width={1440} height={960} fetchPriority="high" />
-            <span className="curtain curtain-left" aria-hidden="true" />
-            <span className="curtain curtain-right" aria-hidden="true" />
-            <figcaption className="sr-only">{copy[language].fieldNote}</figcaption>
-          </figure>
+          </Stage>
         </section>
 
         <section className="archive-section" id="archive" aria-labelledby="archive-title">
-          <h2 className="ruled-title" id="archive-title">{copy[language].archive}</h2>
+          <h2 className="ruled-title" id="archive-title">{copy[language].archive}<span className="total">{language === 'zh' ? `${mainChannels.length} 个频道` : `${mainChannels.length} channels`}</span></h2>
           <ol className="channel-list" role="list">
             {mainChannels.map((channel, index) => (
               <li key={channel.slug}>
                 <a className="channel-card" href={`#${channel.slug}`} id={`entry-${channel.slug}`} onClick={navigateChannel}>
                   <span className="channel-ordinal" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   <span className="channel-title">{text(channel.title, language)}</span>
+                  <span className="items">{formatBlocks(channel.count, language)}</span>
                   <Arrow />
                 </a>
               </li>
@@ -484,6 +478,7 @@ export default function Home() {
         <strong>{name[language]}</strong>
         <span lang={otherLanguage === 'zh' ? 'zh-CN' : 'en'}>{name[otherLanguage]}</span>
       </footer>
+      <div className="selvage" aria-hidden="true" />
 
       {selectedChannel && <ChannelView channel={selectedChannel} language={language} path={path} hash={hash} onClose={closeChannel}
         onBack={() => returnFromChannel(`#${path.slice(0, -1).join('/')}`, 1)} />}

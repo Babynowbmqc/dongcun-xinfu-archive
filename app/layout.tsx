@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://dongcun-xinfu.grassyridge6.chatgpt.site'),
+  icons: { icon: '/textures/01.png' },
+  metadataBase: new URL('https://dongcun-xinfu.popoqst.chatgpt.site'),
   title: 'Dongcun Xinfu Shanzhai Chaoshan Opera Troupe',
   description:
     'The bilingual living archive of Dongcun Xinfu Shanzhai Chaoshan Opera Troupe: an open-source, itinerant troupe rooted in Chaoshan.',
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     title: 'Dongcun Xinfu Shanzhai Chaoshan Opera Troupe',
     description:
       'A bilingual living archive of Shanzhai Chaoshan opera, village rituals, sewing, puppetry and drifting stages.',
-    url: 'https://dongcun-xinfu.grassyridge6.chatgpt.site',
+    url: 'https://dongcun-xinfu.popoqst.chatgpt.site',
     siteName: 'Dongcun Xinfu',
     type: 'website',
   },

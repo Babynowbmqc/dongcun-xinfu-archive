@@ -19,6 +19,7 @@ The bilingual living archive of Dongcun Xinfu Shanzhai Chaoshan Opera Troupe / �
 - Preserve the original Are.na channel and block order, including nested channels. Do not reorganize the collection into categories.
 - Keep the Chinese originals alongside the English working translations, a one-click language switch, and links to the troupe’s Are.na and Instagram.
 - Keep the original `public/arena/371.jpg` hero photograph and a stage opening. The animation can be reworked.
+- Keep the homepage focused on the archive; the bilingual troupe introduction and original bed-stage photograph live at `/about`.
 - Archive materials are not covered by the source code’s MIT license. See `README.md` for the rights notice.
 
 ## Evidence on Hand

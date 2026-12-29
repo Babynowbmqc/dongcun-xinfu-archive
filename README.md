@@ -29,11 +29,43 @@ pnpm build
 ## 项目结构 / Project structure
 
 - `app/page.tsx` — main archive interface and bilingual interactions
+- `app/about/` — independent bilingual About page with the original bed-stage photograph
+- `app/site.tsx` — shared language selection, navigation, footer and external links
+- `app/archive-outline.ts` — source-order photograph groups and contents labels
+- `app/archive-editions.ts` — per-language reading editions for archive text imported with both languages in one field
+- `app/post-text.tsx` — complete Markdown posts and responsive Instagram previews
+- `app/post-format.ts` — display-only formatting cleanup and Instagram URL validation
 - `app/globals.css` — layout, responsive design, animation, and visual system
 - `app/arena-data.json` — bilingual snapshot of the public Are.na archive
 - `public/arena/` — troupe photographs used by the interface
 - `public/textures/` — original textile materials
 - `scripts/sync_arena.py` — archive synchronization helper
+
+## 档案阅读 / Archive reader
+
+Consecutive photographs appear as a group without individual names or captions. Some photo descriptions contain essays, diary entries or event programs. After a sync, add those block IDs to `photoWritingIds` in `app/archive-editions.ts` to show the writing in both languages.
+
+Text, other media and nested channels retain their original positions. A sticky contents list supports section jumps and highlights the current section; on mobile it becomes an expandable bar. No activity timeline is inferred from Are.na upload dates.
+
+Contents links can open in new tabs or be shared: the fragment retains the channel path and a `section` parameter. Contents labels may be shortened, but original text titles remain complete in the reader.
+
+Posts display in full, without Read more controls. Markdown numbering, lists, emphasis, headings and links render as formatted text. The renderer removes imported emphasis artifacts without rewriting the archive snapshot or enabling raw HTML.
+
+Some imported blocks hold a Chinese original and an English version in the same field. `app/archive-editions.ts` presents them as separate Chinese and English reading versions, with working translations in `data/reading-translations.ts` and `data/yunlin-letter.ts`; the Are.na snapshot stays unchanged.
+
+Public Instagram reel/post links include lazy previews with responsive heights. Their original labels and order remain intact, with a direct Instagram link available if the preview is blocked or unavailable. Instagram controls the availability and contents of these external embeds.
+
+Previous/next controls follow the original channel order and show adjacent titles at the end of each archive. Nested channels use siblings within their parent. Switching archives keeps Return pointing to the catalogue or parent, rather than accumulating sibling visits.
+
+The original full-screen textile gathers from the centre into side folds in a roughly 1.6-second automatic theatre opening, without a skip control. It is omitted for reduced motion and direct archive links, and does not repeat during archive navigation.
+
+About the troupe lives at `/about`. Both pages share the four-character typographic mark, language selection and footer links. The homepage pairs the original stage photograph with a centered bilingual introduction. On wide screens the archive heading and the troupe’s rehearsal photograph stay beside the catalogue; smaller screens go straight from the heading to the entries.
+
+Run the archive grouping and post-formatting regression tests with:
+
+```bash
+node --experimental-strip-types --test scripts/archive-outline.test.mjs scripts/post-format.test.mjs
+```
 
 ## 参与修改 / Contributing
 

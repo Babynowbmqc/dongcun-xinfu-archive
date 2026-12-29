@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  icons: { icon: '/textures/01.png' },
+  icons: { icon: '/favicon.svg' },
   metadataBase: new URL('https://dongcun-xinfu.popoqst.chatgpt.site'),
   title: 'Dongcun Xinfu Shanzhai Chaoshan Opera Troupe',
   description:
